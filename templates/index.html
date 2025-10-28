@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visual Hand Gesture Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin: 20px 0 10px;
+      font-size: 2em;
+      text-align: center;
+      color: #00ffd5;
+      text-shadow: 0 0 10px #00ffd5;
+    }
+
+    #video-container {
+      position: relative;
+      margin: 20px 0;
+      border: 5px solid #00ffd5;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 25px #00ffd5;
+    }
+
+    #video-container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .btn {
+      margin: 15px 5px;
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background-color: #00ffd5;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffd5;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #00ffae;
+      box-shadow: 0 0 20px #00ffae;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      overflow: auto;
+      padding: 30px 10px;
+    }
+
+    .modal-content {
+      background-color: #1a1a1a;
+      margin: auto;
+      padding: 25px;
+      border: 1px solid #00ffd5;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      color: #fff;
+      box-shadow: 0 0 20px #00ffd5;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      color: #00ffd5;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-content ul {
+      list-style-type: none;
+      padding-left: 0;
+      line-height: 1.6;
+    }
+
+    .modal-content li {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .modal-content li span {
+      display: inline-block;
+      min-width: 70px;
+      font-size: 20px;
+    }
+
+    .close {
+      float: right;
+      font-size: 28px;
+      color: #aaa;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5em;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 8px 20px;
+      }
+
+      .modal-content li {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 Visual Hand Gesture Calculator</h1>
+
+  <button class="btn" onclick="toggleModal()">📘 User Manual</button>
+
+  <div id="video-container">
+    <img src="{{ url_for('video_feed') }}" id="video">
+  </div>
+
+  <!-- User Manual Modal -->
+  <div id="manualModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleModal()">&times;</span>
+      <h2>📘 User Manual</h2>
+      <ul>
+        <li><span>✊ + ✊</span> → Modulus</li>
+        <li><span>✊ + ☝️</span> → Addition</li>
+        <li><span>✊ + ✌️</span> → Subtraction</li>
+        <li><span>✊ + 🤟</span> → Multiplication</li>
+        <li><span>✊ + ✋</span> → Division</li>
+        <li><span>✊ + 🖐️</span> → Power</li>
+        <hr style="border-color: #00ffd5; margin: 15px 0;">
+        <li><strong>Keyboard Shortcuts:</strong></li>
+        <li><span>F</span> → First Number</li>
+        <li><span>S</span> → Second Number</li>
+        <li><span>A</span> → Add</li>
+        <li><span>X</span> → Subtract</li>
+        <li><span>M</span> → Multiply</li>
+        <li><span>D</span> → Divide</li>
+        <li><span>O</span> → Modulus</li>
+        <li><span>P</span> → Power</li>
+        <li><span>R</span> → Reset</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function toggleModal() {
+      const modal = document.getElementById('manualModal');
+      modal.style.display = modal.style.display === "block" ? "none" : "block";
+    }
+
+    // Close modal when clicking outside it
+    window.onclick = function(event) {
+      const modal = document.getElementById('manualModal');
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
